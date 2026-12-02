@@ -133,6 +133,21 @@ h3.display{font-size:clamp(20px,2.1vw,27px);line-height:1.2}
 }
 .eyebrow.center{justify-content:center}
 
+/* hero/final eyebrows sit directly over the moving red/blue mesh - dim
+   grey text loses all contrast against a saturated lobe passing behind
+   it, so give these two a small frosted pill instead of relying on
+   text colour alone. Matches the nav's glass language. */
+.hero__in .eyebrow,
+.final__in .eyebrow{
+  color:var(--fg);
+  background:rgba(5,5,7,.46);
+  border:1px solid rgba(255,255,255,.14);
+  -webkit-backdrop-filter:blur(10px) saturate(1.3);
+  backdrop-filter:blur(10px) saturate(1.3);
+  padding:6px 14px 6px 12px;
+  border-radius:30px;
+}
+
 .lede{
   font-size:clamp(14.5px,1.25vw,16.5px);
   color:var(--fg-mute);
@@ -151,6 +166,15 @@ h3.display{font-size:clamp(20px,2.1vw,27px);line-height:1.2}
   filter:saturate(1.35) contrast(1.08);
   z-index:0;
 }
+/* each blob now sits inside a .mesh__p wrapper so JS can push it toward
+   the cursor independently of its own CSS drift animation below - the
+   two transforms compose through the nesting, no JS math needed.
+   `.mesh__p` is the cursor-parallax layer; `data-depth` (set in the
+   markup) controls how far that particular blob reacts. */
+.mesh__p{
+  position:absolute;inset:0;
+  will-change:transform;
+}
 .mesh b{
   position:absolute;
   display:block;
@@ -159,23 +183,25 @@ h3.display{font-size:clamp(20px,2.1vw,27px);line-height:1.2}
   will-change:transform;
   opacity:.92;
 }
-/* the four lobes */
-.mesh b:nth-child(1){
+/* the four lobes - selectors key off .mesh__p's position among its
+   siblings (the wrapper), not the <b> itself, since every <b> is now
+   the lone child of its own wrapper */
+.mesh__p:nth-child(1) b{
   width:62vw;height:52vw;left:-10vw;top:-26vw;
   background:radial-gradient(circle at 50% 50%, var(--blue) 0%, rgba(35,64,232,.52) 42%, transparent 70%);
   animation:drift1 24s ease-in-out infinite;
 }
-.mesh b:nth-child(2){
+.mesh__p:nth-child(2) b{
   width:48vw;height:44vw;left:26vw;top:-20vw;
   background:radial-gradient(circle at 50% 50%, var(--red) 0%, rgba(224,27,60,.5) 44%, transparent 70%);
   animation:drift2 19s ease-in-out infinite;
 }
-.mesh b:nth-child(3){
+.mesh__p:nth-child(3) b{
   width:52vw;height:40vw;left:52vw;top:-24vw;
   background:radial-gradient(circle at 50% 50%, var(--violet) 0%, rgba(131,37,232,.45) 46%, transparent 72%);
   animation:drift3 29s ease-in-out infinite;
 }
-.mesh b:nth-child(4){
+.mesh__p:nth-child(4) b{
   width:40vw;height:34vw;left:72vw;top:-14vw;
   background:radial-gradient(circle at 50% 50%, var(--blue) 0%, rgba(35,64,232,.42) 48%, transparent 72%);
   animation:drift4 22s ease-in-out infinite;
@@ -757,10 +783,10 @@ h3.display{font-size:clamp(20px,2.1vw,27px);line-height:1.2}
   filter:saturate(1.45) contrast(1.3) brightness(.72);
 }
 .final__mesh b{opacity:.72;filter:blur(74px)}
-.final__mesh b:nth-child(1){left:-12vw;top:16vh;width:42vw;height:46vh}
-.final__mesh b:nth-child(2){left:20vw;top:-6vh;width:34vw;height:54vh}
-.final__mesh b:nth-child(3){left:52vw;top:20vh;width:36vw;height:44vh}
-.final__mesh b:nth-child(4){left:76vw;top:-4vh;width:32vw;height:50vh}
+.final__mesh .mesh__p:nth-child(1) b{left:-12vw;top:16vh;width:42vw;height:46vh}
+.final__mesh .mesh__p:nth-child(2) b{left:20vw;top:-6vh;width:34vw;height:54vh}
+.final__mesh .mesh__p:nth-child(3) b{left:52vw;top:20vh;width:36vw;height:44vh}
+.final__mesh .mesh__p:nth-child(4) b{left:76vw;top:-4vh;width:32vw;height:50vh}
 /* edge vignette keeps the headline legible and frames the colour */
 .final__mesh::before{
   content:'';position:absolute;inset:0;z-index:1;
@@ -770,7 +796,7 @@ h3.display{font-size:clamp(20px,2.1vw,27px);line-height:1.2}
 .final h2{margin:20px auto 0;max-width:15ch}
 .final .lede{margin:22px auto 0;text-align:center;max-width:44ch;color:#c9c9d4}
 .final__cta{display:flex;gap:13px;justify-content:center;flex-wrap:wrap;margin-top:34px}
-.final .eyebrow{color:rgba(255,255,255,.62)}
+/* eyebrow pill is handled by the shared .hero__in/.final__in rule above */
 
 /* ══════════════════════════════════════════════════════
    FOOTER
@@ -868,7 +894,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- ───────── HERO ───────── -->
 <section class="hero" id="top">
   <div class="mesh hero__mesh" data-par="0.16" aria-hidden="true">
-    <b></b><b></b><b></b><b></b>
+    <i class="mesh__p" data-depth="1"><b></b></i><i class="mesh__p" data-depth="0.6"><b></b></i><i class="mesh__p" data-depth="0.85"><b></b></i><i class="mesh__p" data-depth="0.45"><b></b></i>
   </div>
   <div class="grain" aria-hidden="true"></div>
 
@@ -1143,7 +1169,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- ───────── FINAL CTA ───────── -->
 <section class="final" aria-labelledby="final-h">
-  <div class="mesh final__mesh" data-par="0.1" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
+  <div class="mesh final__mesh" data-par="0.1" aria-hidden="true"><i class="mesh__p" data-depth="1"><b></b></i><i class="mesh__p" data-depth="0.6"><b></b></i><i class="mesh__p" data-depth="0.85"><b></b></i><i class="mesh__p" data-depth="0.45"><b></b></i></div>
   <div class="grain" aria-hidden="true"></div>
 
   <div class="wrap final__in">
@@ -1359,13 +1385,30 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var hxTrack = document.getElementById('hxtrack');
   var hxBar = document.getElementById('hxbar');
   var meshes = Array.prototype.slice.call(document.querySelectorAll('[data-par]'));
+  /* the per-blob cursor-parallax layers added inside each .mesh - depth
+     comes off the markup so different blobs drift by different amounts */
+  var meshLayers = Array.prototype.slice.call(document.querySelectorAll('.mesh__p'))
+    .map(function (el) { return { el: el, depth: parseFloat(el.getAttribute('data-depth')) || 1 }; });
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  var state = { hx: 0, par: [] };
-  var target = { hx: 0, par: [] };
+  var state = { hx: 0, par: [], px: 0, py: 0 };
+  var target = { hx: 0, par: [], px: 0, py: 0 };
   meshes.forEach(function () { state.par.push(0); target.par.push(0); });
 
   var hxDistance = 0;
   var pinned = false;
+
+  /* normalised -0.5..0.5 cursor position, lerped so the mesh glides
+     toward the pointer instead of snapping to it. Stays at the centre
+     (0,0) on touch/coarse pointers, so the blobs just run their plain
+     CSS drift with no cursor offset. */
+  if (finePointer && !reduce) {
+    window.addEventListener('pointermove', function (e) {
+      target.px = e.clientX / window.innerWidth - 0.5;
+      target.py = e.clientY / window.innerHeight - 0.5;
+    }, { passive: true });
+    window.addEventListener('pointerleave', function () { target.px = 0; target.py = 0; }, { passive: true });
+  }
 
   function layout() {
     pinned = window.innerWidth > 900 && !reduce;
@@ -1408,6 +1451,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     for (var i = 0; i < meshes.length; i++) {
       state.par[i] = lerp(state.par[i], target.par[i], 0.085);
       meshes[i].style.transform = 'translate3d(0,' + state.par[i].toFixed(2) + 'px,0)';
+    }
+    /* red/blue mesh reacts to the cursor: each blob's wrapper gets a
+       small push toward the pointer, scaled by its own depth, so the
+       lobes drift at slightly different rates - a layered parallax
+       riding on top of their own ambient CSS drift animation */
+    state.px = lerp(state.px, target.px, 0.045);
+    state.py = lerp(state.py, target.py, 0.045);
+    for (var j = 0; j < meshLayers.length; j++) {
+      var d = meshLayers[j].depth;
+      var mx = (state.px * d * 85).toFixed(2);
+      var my = (state.py * d * 56).toFixed(2);
+      meshLayers[j].el.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0)';
     }
     requestAnimationFrame(frame);
   }
