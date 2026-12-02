@@ -23,7 +23,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="og:description" content="Your tracking is set up. But is it actually working? Live 30-minute audits of GA4, GTM, conversion tracking and attribution.">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23090910'/><circle cx='16' cy='16' r='7' fill='none' stroke='%23e01b3c' stroke-width='2'/><circle cx='16' cy='16' r='2.4' fill='%234668ff'/></svg>">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23090910'/><g transform='translate(4,4)'><path d='M12 1v22M1 12h22M4.2 4.2l15.6 15.6M19.8 4.2L4.2 19.8' stroke='%23e01b3c' stroke-width='2.2' stroke-linecap='round'/></g></svg>">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -141,17 +141,17 @@ h3.display{font-size:clamp(20px,2.1vw,27px);line-height:1.2}
 
 /* hero/final eyebrows sit directly over the moving red/blue mesh - dim
    grey text loses all contrast against a saturated lobe passing behind
-   it, so give these two a small frosted pill instead of relying on
-   text colour alone. Matches the nav's glass language. */
+   it. A stacked text-shadow (not a badge/pill container) keeps it
+   legible on any part of the mesh while staying plain, editorial text -
+   no glass-card chrome. */
 .hero__in .eyebrow,
 .final__in .eyebrow{
   color:var(--fg);
-  background:rgba(5,5,7,.46);
-  border:1px solid rgba(255,255,255,.14);
-  -webkit-backdrop-filter:blur(10px) saturate(1.3);
-  backdrop-filter:blur(10px) saturate(1.3);
-  padding:6px 14px 6px 12px;
-  border-radius:30px;
+  text-shadow:0 1px 2px rgba(0,0,0,.9), 0 2px 10px rgba(0,0,0,.75), 0 0 26px rgba(0,0,0,.55);
+}
+.hero__in .eyebrow::before,
+.final__in .eyebrow::before{
+  filter:drop-shadow(0 1px 3px rgba(0,0,0,.8));
 }
 
 .lede{
@@ -615,7 +615,11 @@ h3.display{font-size:clamp(20px,2.1vw,27px);line-height:1.2}
 
 /* mobile: native snap scroller instead of a pin */
 @media (max-width:900px), (prefers-reduced-motion:reduce){
-  .hx{height:auto !important}
+  /* on desktop the 100svh pin fakes top/bottom breathing room by
+     centering its content in the viewport - once the pin collapses to
+     static/auto height here, that space disappears, so .hx sat flush
+     against the section above it. Give it real padding instead. */
+  .hx{height:auto !important;padding-block:clamp(50px,9vw,80px)}
   .hx__pin{position:static;height:auto;display:block;overflow:visible}
   .hx__track{
     transform:none !important;
@@ -833,6 +837,15 @@ h3.display{font-size:clamp(20px,2.1vw,27px);line-height:1.2}
   .mesh__p:nth-child(2) b{animation-duration:9.5s}
   .mesh__p:nth-child(3) b{animation-duration:15s}
   .mesh__p:nth-child(4) b{animation-duration:11s}
+  /* the hero's 4 blobs size their top/height in vw, so on a tall narrow
+     phone they only reach ~100px down no matter how tall the mesh
+     container is - they were sitting entirely behind the nav. Give them
+     vh-based reach instead so the colour actually comes down into the
+     hero content, not just the top edge. */
+  .hero__mesh .mesh__p:nth-child(1) b{top:-12vh;height:58vh}
+  .hero__mesh .mesh__p:nth-child(2) b{top:-8vh;height:50vh}
+  .hero__mesh .mesh__p:nth-child(3) b{top:-10vh;height:52vh}
+  .hero__mesh .mesh__p:nth-child(4) b{top:-4vh;height:44vh}
 }
 .final .lede{margin:22px auto 0;text-align:center;max-width:44ch;color:#c9c9d4}
 .final__cta{display:flex;gap:13px;justify-content:center;flex-wrap:wrap;margin-top:34px}
@@ -977,8 +990,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div class="hx__intro">
         <p class="eyebrow r">Expertise</p>
-        <h2 class="display r" id="exp-h">The stuff that quietly breaks your reporting</h2>
-        <p class="lede r">Six areas where setups go wrong most often. Every session starts by checking these against what your business actually needs to measure.</p>
+        <h2 class="display" id="exp-h" data-reveal>The stuff that quietly breaks your reporting</h2>
+        <p class="lede r">Seven areas where setups go wrong most often. Every session starts by checking these against what your business actually needs to measure.</p>
       </div>
 
       <article class="card" style="--c:#2340e8">
@@ -1012,22 +1025,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </article>
 
-      <article class="card" style="--c:#e01b3c">
-        <div class="card__no">03</div>
-        <div class="card__art" aria-hidden="true"><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M10 20 L40 48 M86 14 L48 48 M14 78 L44 50" stroke-dasharray="3 5"/>
-          <circle cx="48" cy="50" r="18"/>
-          <path d="M40 50 l6 7 l12 -16"/>
-        </svg></div>
-        <div class="card__body">
-          <h3 class="display">Conversion tracking</h3>
-          <p>Google Ads, Meta, LinkedIn and GA4 key events - verified firing, deduplicated, and credited to the campaign that earned them instead of being double-counted or lost.</p>
-          <div class="card__tags"><span class="tag">Google Ads</span><span class="tag">Meta</span><span class="tag">Deduplication</span></div>
-        </div>
-      </article>
-
       <article class="card" style="--c:#1e9ae0">
-        <div class="card__no">04</div>
+        <div class="card__no">03</div>
         <div class="card__art" aria-hidden="true"><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
           <path d="M14 48 L44 18 H78 V52 L48 82 Z"/>
           <circle cx="60" cy="32" r="4" fill="currentColor" stroke="none"/>
@@ -1041,23 +1040,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </article>
 
       <article class="card" style="--c:#c026a8">
-        <div class="card__no">05</div>
+        <div class="card__no">04</div>
         <div class="card__art" aria-hidden="true"><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="48" cy="48" r="4" fill="currentColor" stroke="none"/>
-          <circle cx="48" cy="48" r="16"/><circle cx="48" cy="48" r="28"/>
-          <circle cx="20" cy="26" r="2.4" fill="currentColor" stroke="none"/>
-          <circle cx="78" cy="24" r="2.4" fill="currentColor" stroke="none"/>
-          <circle cx="74" cy="72" r="2.4" fill="currentColor" stroke="none"/>
+          <circle cx="26" cy="26" r="3" fill="currentColor" stroke="none"/>
+          <circle cx="26" cy="26" r="12"/>
+          <path d="M35 35 L58 58" stroke-dasharray="3 5"/>
+          <circle cx="68" cy="68" r="17"/>
+          <path d="M60 68 l6 7 l12 -16"/>
         </svg></div>
         <div class="card__body">
-          <h3 class="display">Event tracking</h3>
-          <p>Map what should fire, verify what does, close the gap - clicks, form submits, scroll depth, custom events - with naming that still makes sense in six months.</p>
-          <div class="card__tags"><span class="tag">Event schema</span><span class="tag">Forms</span><span class="tag">Naming</span></div>
+          <h3 class="display">Event &amp; conversion tracking</h3>
+          <p>Map what should fire, verify what does - clicks, form submits, scroll depth, custom events - then credit each one correctly across Google Ads, Meta, LinkedIn and GA4 key events, deduplicated so nothing's double-counted or lost.</p>
+          <div class="card__tags"><span class="tag">Event schema</span><span class="tag">Forms</span><span class="tag">Google Ads</span><span class="tag">Meta</span><span class="tag">Deduplication</span></div>
         </div>
       </article>
 
       <article class="card" style="--c:#e0671b">
-        <div class="card__no">06</div>
+        <div class="card__no">05</div>
         <div class="card__art" aria-hidden="true"><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
           <path d="M16 74 V58 M38 74 V44 M60 74 V30 M82 74 V18"/>
           <path d="M16 74 H86"/>
@@ -1071,7 +1070,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </article>
 
       <article class="card" style="--c:#1b84e0">
-        <div class="card__no">07</div>
+        <div class="card__no">06</div>
         <div class="card__art" aria-hidden="true"><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
           <rect x="10" y="38" width="20" height="20" rx="4"/>
           <rect x="66" y="38" width="20" height="20" rx="4"/>
@@ -1079,14 +1078,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <path d="M48 36 l10 4 v10 c0 8 -5 12 -10 14 c-5 -2 -10 -6 -10 -14 v-10 z"/>
         </svg></div>
         <div class="card__body">
-          <h3 class="display">Server-side &amp; CAPI</h3>
-          <p>Server-side GTM and the Meta Conversions API set up so conversions survive ad-blockers and cookie loss - with proper event-ID deduplication between the browser pixel and the server, not double counts.</p>
-          <div class="card__tags"><span class="tag">Server-side GTM</span><span class="tag">Meta CAPI</span><span class="tag">Event dedup</span><span class="tag">First-party</span></div>
+          <h3 class="display">Server-side, CAPI &amp; consent</h3>
+          <p>Server-side GTM and the Meta Conversions API set up so conversions survive ad-blockers and cookie loss, with proper event-ID deduplication between the browser pixel and the server. Consent Mode and your CMP wired in so none of this fires ahead of actual user consent.</p>
+          <div class="card__tags"><span class="tag">Server-side GTM</span><span class="tag">Meta CAPI</span><span class="tag">Event dedup</span><span class="tag">First-party</span><span class="tag">CMP / Consent Mode</span></div>
         </div>
       </article>
 
       <article class="card" style="--c:#2f61ff">
-        <div class="card__no">08</div>
+        <div class="card__no">07</div>
         <div class="card__art" aria-hidden="true"><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="48" cy="48" r="9"/>
           <path d="M48 39 V16 M57 48 H80 M48 57 V80 M39 48 H16"/>
@@ -1112,7 +1111,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap">
     <div class="sec__head">
       <p class="eyebrow r">How a session runs</p>
-      <h2 class="display r" id="proc-h">Thirty minutes, your screen, no slides</h2>
+      <h2 class="display" id="proc-h" data-reveal>Thirty minutes, your screen, no slides</h2>
       <p class="lede r">You don't prepare anything. Open GA4 and GTM, share your screen, and we work through it together.</p>
     </div>
 
@@ -1141,7 +1140,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap">
     <div class="sec__head">
       <p class="eyebrow r">Book a session</p>
-      <h2 class="display r" id="price-h">Start free, or go straight to fixes</h2>
+      <h2 class="display" id="price-h" data-reveal>Start free, or go straight to fixes</h2>
       <p class="lede r">Both run 30 minutes on Google Meet with your setup on screen. One-time, no retainer, no recurring fee.</p>
     </div>
 
@@ -1204,7 +1203,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap about">
     <div>
       <p class="eyebrow r">About</p>
-      <h2 class="display r" id="about-h" style="margin-top:20px">A solo consultant, not an agency</h2>
+      <h2 class="display" id="about-h" style="margin-top:20px" data-reveal>A solo consultant, not an agency</h2>
       <p class="about__quote r" style="margin-top:28px;color:var(--fg-mute)">“If your numbers don't agree between GA4 and your ad platform, that disagreement is a clue - and it's usually a short list of causes.”</p>
     </div>
 
@@ -1263,7 +1262,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <div class="wrap final__in">
     <p class="eyebrow center r">Get started</p>
-    <h2 class="display r" id="final-h">Find out what your data is actually telling you</h2>
+    <h2 class="display" id="final-h" data-reveal>Find out what your data is actually telling you</h2>
     <p class="lede r">Thirty minutes. Your setup on screen. A written list of what to fix.</p>
     <div class="final__cta r">
       <a class="btn btn--primary btn--lg" href="#pricing" data-cta="final_primary">

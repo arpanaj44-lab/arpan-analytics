@@ -17,7 +17,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#050507">
 
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23090910'/><circle cx='16' cy='16' r='7' fill='none' stroke='%23e01b3c' stroke-width='2'/><circle cx='16' cy='16' r='2.4' fill='%234668ff'/></svg>">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23090910'/><g transform='translate(4,4)'><path d='M12 1v22M1 12h22M4.2 4.2l15.6 15.6M19.8 4.2L4.2 19.8' stroke='%23e01b3c' stroke-width='2.2' stroke-linecap='round'/></g></svg>">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,8 +52,10 @@ h2.display{font-size:clamp(22px,2.8vw,32px)}
   font-size:10.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--fg-dim);
 }
 .eyebrow::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(224,27,60,.16)}
-/* frosted pill so the eyebrow stays legible over the moving red/blue mesh */
-.top__in .eyebrow{color:var(--fg);background:rgba(5,5,7,.46);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3);padding:6px 14px 6px 12px;border-radius:30px}
+/* stacked text-shadow keeps the eyebrow legible over the moving mesh -
+   plain text, no badge/pill container */
+.top__in .eyebrow{color:var(--fg);text-shadow:0 1px 2px rgba(0,0,0,.9),0 2px 10px rgba(0,0,0,.75),0 0 26px rgba(0,0,0,.55)}
+.top__in .eyebrow::before{filter:drop-shadow(0 1px 3px rgba(0,0,0,.8))}
 
 /* ── nav ── */
 .nav{position:relative;z-index:10;padding-block:clamp(14px,1.8vw,22px);border-bottom:1px solid var(--line)}
@@ -93,6 +95,12 @@ h2.display{font-size:clamp(22px,2.8vw,32px)}
   .mesh__p:nth-child(1) b{animation-duration:12s}
   .mesh__p:nth-child(2) b{animation-duration:9.5s}
   .mesh__p:nth-child(3) b{animation-duration:15s}
+  /* blobs size top/height in vw, so on a tall narrow phone they only
+     reach ~100px down - give them vh-based reach so the colour comes down
+     into the content instead of hugging the top edge */
+  .mesh__p:nth-child(1) b{top:-10vh;height:42vh}
+  .mesh__p:nth-child(2) b{top:-7vh;height:38vh}
+  .mesh__p:nth-child(3) b{top:-9vh;height:40vh}
 }
 .grain{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
